@@ -31,7 +31,20 @@ function splitSections(md: string) {
 function Md({ children }: { children: string }) {
   return (
     <div className="markdown">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{children}</ReactMarkdown>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          // 페이지 내부 링크(#…)가 아니면 새 탭에서 열기
+          a: ({ href, children: c }) =>
+            href && !href.startsWith('#') ? (
+              <a href={href} target="_blank" rel="noreferrer">{c}</a>
+            ) : (
+              <a href={href}>{c}</a>
+            ),
+        }}
+      >
+        {children}
+      </ReactMarkdown>
     </div>
   )
 }

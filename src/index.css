@@ -283,6 +283,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .p-intro { grid-template-columns: 1fr; }
 .r-label small + span { margin-top: 2px; }
 
+/* 상세 페이지 상단 이미지 (아키텍처 등) */
+.p-intro .markdown img { display: block; width: 100%; height: auto; background: #fff; }
+.p-intro .markdown a:has(> img) { display: block; text-decoration: none; }
+.p-intro .markdown a:has(> img):hover img { border-color: var(--accent); }
+.p-intro .markdown p:has(> em:only-child) { margin-top: 10px; text-align: center; font-size: 0.85rem; color: var(--muted); }
+.p-intro .markdown p:has(> em:only-child) em { font-style: normal; }
+
 /* 2단 본문 안의 Markdown */
 .r-content .markdown { font-size: 0.96rem; line-height: 1.8; }
 .r-content .markdown > :first-child { margin-top: 0; }
